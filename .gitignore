@@ -18,3 +18,4 @@ report/main.toc
 # 重建方式见 scripts/pack_release.sh
 runs/**/model.npz
 runs/**/train.csv
+release_assets/

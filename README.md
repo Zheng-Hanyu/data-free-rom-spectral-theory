@@ -55,6 +55,19 @@ scripts/
 docs/  runs/  figures/  results/  report/
 ```
 
+## 获取训练好的模型
+
+训练好的模型（310 个 `model.npz`，184 MB）与训练曲线（306 个 `train.csv`，52 MB）不在版本库内，
+通过 GitHub Release 分发。下载后解包到仓库根目录即可恢复完整产物：
+
+```bash
+tar -xzf romkin-models.tar.gz      # 恢复 runs/**/model.npz
+tar -xzf romkin-traincsv.tar.gz    # 恢复 runs/**/train.csv
+```
+
+没有模型时，`scripts/train.py` / `scripts/sweep.py` 可以从头训练（见"复现流程"），
+`scripts/evaluate.py` 与 `scripts/studio.py` 则需要模型。
+
 ## 环境
 
 ```bash

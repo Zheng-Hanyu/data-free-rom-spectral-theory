@@ -1,6 +1,6 @@
 # 无数据降阶运动学的谱理论 —— 交接级技术报告
 
-> 项目根目录：`/home/stu2026/stu2400011325/rom_kinematics_final/`
+> 项目根目录：`<PROJECT>/`
 > 本文所有路径均相对于该根目录。
 > 撰写时间：2026-12-16。撰写过程只读文件、只运行公式校验器，未训练、未重跑评测、未修改本文件以外的任何文件。
 
@@ -1675,16 +1675,16 @@ PAAS 是本项目的次要组件，**在主实验规模上未证明有效**：
 **主目录有 10 GB 配额，而 CUDA 轮子约 3 GB**，因此环境放在 `/tmp`：
 
 ```bash
-bash setup_env.sh              # 默认装到 /tmp/romkin_2400011325/env，并在项目下建 env 软链接
+bash setup_env.sh              # 默认装到 <ROMKIN_HOME>/env，并在项目下建 env 软链接
 ```
 
 **但要注意当前磁盘上的实际状态**（这是接手后第一个会踩的坑）：
 
 | 路径 | 内容 | 可用性 |
 |---|---|---|
-| `./env` → `/tmp/romkin_2400011325/env` | 只有部分 nvidia 轮子（`install_gpu_env.sh` 在 `nvidia-cublas-cu12` 554 MB 下载处失败） | **没有 jax，README 里的 `PY=./env/bin/python` 现在跑不通** |
-| `/tmp/romkin_2400011325/env_local` | jax 0.10.2 + cuda12 plugin + nvidia-cudnn-cu12 9.29.0.40 | **这是实际使用的 GPU 环境**（`env_gpu.sh` 里 `ROMKIN_PYTHON` 指向它） |
-| `/tmp/romkin_2400011325/env_cpu` | jax 0.10.2（CPU） | 理论验证脚本用它 |
+| `./env` → `<ROMKIN_HOME>/env` | 只有部分 nvidia 轮子（`install_gpu_env.sh` 在 `nvidia-cublas-cu12` 554 MB 下载处失败） | **没有 jax，README 里的 `PY=./env/bin/python` 现在跑不通** |
+| `<ROMKIN_HOME>/env_local` | jax 0.10.2 + cuda12 plugin + nvidia-cudnn-cu12 9.29.0.40 | **这是实际使用的 GPU 环境**（`env_gpu.sh` 里 `ROMKIN_PYTHON` 指向它） |
+| `<ROMKIN_HOME>/env_cpu` | jax 0.10.2（CPU） | 理论验证脚本用它 |
 
 `env_gpu.sh` 通过 `LD_LIBRARY_PATH` 复用机器上已有的 CUDA 12.4 栈（`/opt/miniconda/envs/pubpy/lib/python3.13/site-packages/nvidia/*/lib`），并把 `env_local` 里与 jaxlib 编译版本匹配的 CuDNN 9.29 放在最前面。机器有 10 张 RTX 4080，本项目用 GPU 1–5。
 
@@ -1863,7 +1863,7 @@ $$
 
 ## 13. 文件索引
 
-路径相对项目根目录 `/home/stu2026/stu2400011325/rom_kinematics_final/`。
+路径相对项目根目录 `<PROJECT>/`。
 
 ### 13.1 代码
 
@@ -1986,7 +1986,7 @@ $$
 
 15. **`run_eval_gpu.sh` 里 `--pattern "collapse/*/model.npz"` 的目录名写错**（实际是 `jobs_collapse`），这一条是空跑。
 
-16. **README 的 `PY=./env/bin/python` 现在跑不通**：`/tmp/romkin_2400011325/env` 里只有部分 nvidia 轮子，没有 jax（`install_gpu_env.sh` 在 `nvidia-cublas-cu12` 处失败）。实际可用的是 `env_local`（GPU，`env_gpu.sh` 已指向）与 `env_cpu`（CPU）。`install_gpu_env_local.sh` 也指向 `env`，同样不能直接复现当前环境；真正建出 `env_local` 的是 `/tmp` 下一个不在项目里的临时脚本。
+16. **README 的 `PY=./env/bin/python` 现在跑不通**：`<ROMKIN_HOME>/env` 里只有部分 nvidia 轮子，没有 jax（`install_gpu_env.sh` 在 `nvidia-cublas-cu12` 处失败）。实际可用的是 `env_local`（GPU，`env_gpu.sh` 已指向）与 `env_cpu`（CPU）。`install_gpu_env_local.sh` 也指向 `env`，同样不能直接复现当前环境；真正建出 `env_local` 的是 `/tmp` 下一个不在项目里的临时脚本。
 
 17. **`scripts/evaluate.py::dynamics` 与 `scripts/benchmark.py` 的轨迹误差协议不同**：前者从未沉降的种子构型出发，后者先沉降 40 步。双稳态 $d=32$ s11：0.1743 vs 0.1756。
 

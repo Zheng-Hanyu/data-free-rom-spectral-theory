@@ -1,6 +1,6 @@
 {
   "system": "bistable",
-  "out": "/home/stu2026/stu2400011325/rom_kinematics_final/runs/pilot/bistable_paas_shuffle_d8_s0_iters50000",
+  "out": "<PROJECT>/runs/pilot/bistable_paas_shuffle_d8_s0_iters50000",
   "seed": 0,
   "latent_dim": 8,
   "width": null,

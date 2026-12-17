@@ -6,7 +6,7 @@ Usage (on the machine with the fast connection):
 
 then upload the directory:
 
-    scp -r wheels <server>:/tmp/romkin_2400011325/wheels
+    scp -r wheels <server>:<ROMKIN_HOME>/wheels
 
 The server-side installer picks the directory up automatically.
 """

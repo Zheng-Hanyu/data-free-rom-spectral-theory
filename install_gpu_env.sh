@@ -2,11 +2,14 @@
 # Install the CUDA stack one package at a time so that every finished download stays in the
 # uv cache; a killed run then resumes instead of restarting from scratch.
 set -u
-export PATH="/tmp/romkin_2400011325/_bootstrap/site/bin:$PATH"
-export UV_PYTHON_INSTALL_DIR="/tmp/romkin_2400011325/_bootstrap/pythons"
-export UV_CACHE_DIR="/tmp/romkin_2400011325/_bootstrap/cache"
-PY=/tmp/romkin_2400011325/env/bin/python
-LOG=/tmp/romkin_2400011325/install.log
+ROMKIN_HOME="${ROMKIN_HOME:-/tmp/romkin}"
+# 注意：本脚本已被 setup_env.sh 取代（它当年在 nvidia-cublas-cu12 处中断，
+# 建出的 env 里没有 jax）。保留只为记录当时的安装过程。
+export PATH="$ROMKIN_HOME/_bootstrap/site/bin:$PATH"
+export UV_PYTHON_INSTALL_DIR="$ROMKIN_HOME/_bootstrap/pythons"
+export UV_CACHE_DIR="$ROMKIN_HOME/_bootstrap/cache"
+PY="$ROMKIN_HOME/env/bin/python"
+LOG="$ROMKIN_HOME/install.log"
 
 PKGS=(
   nvidia-nvjitlink-cu12==12.9.86

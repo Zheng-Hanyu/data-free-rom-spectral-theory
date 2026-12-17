@@ -1,8 +1,9 @@
 #!/bin/bash
-cd /home/stu2026/stu2400011325/rom_kinematics_final
-export ROMKIN_PYTHON=/tmp/romkin_2400011325/env_cpu/bin/python
+cd "$(dirname "$0")/.."
+ROMKIN_HOME="${ROMKIN_HOME:-/tmp/romkin}"
+export ROMKIN_PYTHON=$ROMKIN_HOME/env_cpu/bin/python
 export OMP_NUM_THREADS=8
-PY=/tmp/romkin_2400011325/env_cpu/bin/python
+PY=$ROMKIN_HOME/env_cpu/bin/python
 while pgrep -f "cpu_queue.sh" > /dev/null; do sleep 30; done
 echo "=== method comparison 200k $(date +%H:%M:%S) ==="
 $PY scripts/sweep.py --space method200k --gpus 1,2,3,4,5,6 --runs-dir runs --max-parallel 6 \

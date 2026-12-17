@@ -48,7 +48,7 @@
 | D1 | 1–3 页报告：选题、理论、实验、界面、局限 | ⬜ |
 | D2 | 图表：E4 预测 vs 实测（已有）、有效秩 vs d/λ/σ、谱对比、投影误差、轨迹对比 | ⬜ |
 | D3 | README + 环境复现脚本（`setup_env.sh`、`install_gpu_env_local.sh`） | ⬜ 部分完成 |
-| D4 | 打包 `2400011325.zip`（排除 env / runs / reference_upstream） | ⬜ |
+| D4 | 打包 `<学号>.zip`（排除 env / runs / reference_upstream） | ⬜ |
 
 ## 执行顺序
 

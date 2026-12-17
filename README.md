@@ -71,7 +71,7 @@ tar -xzf romkin-traincsv.tar.gz    # 恢复 runs/**/train.csv
 ## 环境
 
 ```bash
-bash setup_env.sh          # 建 /tmp/romkin_2400011325/env_local，并把 ./env 软链接指向它
+bash setup_env.sh          # 建 <ROMKIN_HOME>/env_local，并把 ./env 软链接指向它
 source ./env_gpu.sh        # 必须：设置 LD_LIBRARY_PATH（CuDNN 9.29 优先）与 ROMKIN_PYTHON
 ```
 

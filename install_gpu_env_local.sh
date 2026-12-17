@@ -2,15 +2,18 @@
 # Install the CUDA stack from wheels that were downloaded on another machine.
 #
 #   python3 scripts/fetch_wheels.py wheels      # on the fast machine
-#   scp -r wheels <server>:/tmp/romkin_2400011325/wheels
+#   scp -r wheels <server>:$ROMKIN_HOME/wheels
 #   bash install_gpu_env_local.sh               # on the server
 set -u
-WHEELS="${1:-/tmp/romkin_2400011325/wheels}"
-export PATH="/tmp/romkin_2400011325/_bootstrap/site/bin:$PATH"
-export UV_PYTHON_INSTALL_DIR="/tmp/romkin_2400011325/_bootstrap/pythons"
-export UV_CACHE_DIR="/tmp/romkin_2400011325/_bootstrap/cache"
-PY=/tmp/romkin_2400011325/env/bin/python
-LOG=/tmp/romkin_2400011325/install_local.log
+ROMKIN_HOME="${ROMKIN_HOME:-/tmp/romkin}"
+# 注意：本脚本已被 setup_env.sh 取代（它当年在 nvidia-cublas-cu12 处中断，
+# 建出的 env 里没有 jax）。保留只为记录当时的安装过程。
+WHEELS="${1:-$ROMKIN_HOME/wheels}"
+export PATH="$ROMKIN_HOME/_bootstrap/site/bin:$PATH"
+export UV_PYTHON_INSTALL_DIR="$ROMKIN_HOME/_bootstrap/pythons"
+export UV_CACHE_DIR="$ROMKIN_HOME/_bootstrap/cache"
+PY="$ROMKIN_HOME/env/bin/python"
+LOG="$ROMKIN_HOME/install_local.log"
 
 if [ ! -d "$WHEELS" ]; then
     echo "no wheel directory at $WHEELS" >&2

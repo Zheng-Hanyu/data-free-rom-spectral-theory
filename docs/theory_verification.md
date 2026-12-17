@@ -11,7 +11,7 @@
 复现（CPU，约 2 分钟）：
 
 ```bash
-PY=/tmp/romkin_2400011325/env_cpu/bin/python
+PY=<ROMKIN_HOME>/env_cpu/bin/python
 $PY scripts/verify_theory.py      --out runs/theory        # 约 80 s
 $PY scripts/e4_full_spectrum.py   --compare runs/e4 --out runs/theory   # 约 75 s
 ```

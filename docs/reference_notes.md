@@ -8,7 +8,7 @@
 | 项 | 值 |
 |---|---|
 | 上游仓库 | https://github.com/nmwsharp/neural-physics-subspaces （MIT） |
-| 本地隔离目录 | `/home/stu2026/stu2400011325/rom_kinematics_final/reference_upstream` |
+| 本地隔离目录 | `<PROJECT>/reference_upstream` |
 | **锁定 commit** | `9a07c8d24815aa8dbe43d12eb5082f9705f4273d` |
 | 最近 3 次提交 | `9a07c8d Update README.md` / `bf40cad Update README.md` / `b4c62b0 add big teaser` |
 | 分支 | `main`（无其它分支，无 tag） |

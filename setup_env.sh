@@ -10,7 +10,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-ROMKIN_HOME="${ROMKIN_HOME:-/tmp/romkin_2400011325}"
+ROMKIN_HOME="${ROMKIN_HOME:-/tmp/romkin}"
 VENV="$ROMKIN_HOME/env_local"
 mkdir -p "$ROMKIN_HOME"
 

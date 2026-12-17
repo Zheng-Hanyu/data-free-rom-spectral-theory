@@ -1,18 +1,22 @@
 #!/usr/bin/env bash
 # 一键把本仓库发布到 GitHub（公开仓库 + 一个带模型附件的 Release）。
 #
-# 用法：把下面三个变量填成你自己的，然后在本目录执行  bash push_to_github.sh
+# 用法（三个值用环境变量传，不用改文件）：
+#
+#   GITHUB_USER=你的用户名 GIT_NAME="你的名字" GIT_EMAIL="你的邮箱" bash push_to_github.sh
+#
+# 也可以直接改下面三行的默认值。
 set -euo pipefail
 
-GITHUB_USER="填你的GitHub用户名"
-GIT_NAME="填你的名字"
-GIT_EMAIL="填你的邮箱"
-REPO_NAME="data-free-rom-spectral-theory"
+GITHUB_USER="${GITHUB_USER:-填你的GitHub用户名}"
+GIT_NAME="${GIT_NAME:-填你的名字}"
+GIT_EMAIL="${GIT_EMAIL:-填你的邮箱}"
+REPO_NAME="${REPO_NAME:-data-free-rom-spectral-theory}"
 
 # ---------------------------------------------------------------- 前置检查
-[ "$GITHUB_USER" = "填你的GitHub用户名" ] && { echo "请先填 GITHUB_USER"; exit 1; }
-[ "$GIT_NAME" = "填你的名字" ] && { echo "请先填 GIT_NAME"; exit 1; }
-[ "$GIT_EMAIL" = "填你的邮箱" ] && { echo "请先填 GIT_EMAIL"; exit 1; }
+[ "$GITHUB_USER" = "填你的GitHub用户名" ] && { echo "请设置 GITHUB_USER"; exit 1; }
+[ "$GIT_NAME" = "填你的名字" ] && { echo "请设置 GIT_NAME"; exit 1; }
+[ "$GIT_EMAIL" = "填你的邮箱" ] && { echo "请设置 GIT_EMAIL"; exit 1; }
 command -v git >/dev/null || { echo "缺少 git"; exit 1; }
 [ -d .git ] || { echo "请在仓库根目录执行"; exit 1; }
 [ -f release_assets/romkin-models.tar.gz ] || { echo "缺少 release_assets/，先跑 bash scripts/pack_release.sh"; exit 1; }

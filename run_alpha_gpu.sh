@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-cd /home/stu2026/stu2400011325/rom_kinematics_final
+cd "$(dirname "$0")"
 source ./env_gpu.sh
 until grep -q "ALL EVAL DONE" runs/gpu_rest.log 2>/dev/null; do sleep 90; done
 echo "=== alpha ablation $(date +%H:%M:%S) ==="

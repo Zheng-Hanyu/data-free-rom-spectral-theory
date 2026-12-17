@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-cd /home/stu2026/stu2400011325/rom_kinematics_final
+cd "$(dirname "$0")"
 source ./env_gpu.sh
 until grep -q "E9 DONE" runs/gpu_e9.log 2>/dev/null; do sleep 60; done
 echo "=== cloth $(date +%H:%M:%S) ==="

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-cd /home/stu2026/stu2400011325/rom_kinematics_final
+cd "$(dirname "$0")"
 source ./env_gpu.sh
 until grep -q "REEVAL DONE" runs/gpu_reeval.log 2>/dev/null; do sleep 180; done
 echo "=== 性能基准 $(date +%H:%M:%S) ==="

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-cd /home/stu2026/stu2400011325/rom_kinematics_final
+cd "$(dirname "$0")"
 source ./env_gpu.sh
 until grep -q "CSENS EVAL DONE" runs/gpu_csens.log 2>/dev/null; do sleep 180; done
 echo "=== 屈曲支投影（全部 bistable 模型）$(date +%H:%M:%S) ==="

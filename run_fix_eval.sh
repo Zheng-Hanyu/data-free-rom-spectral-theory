@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-cd /home/stu2026/stu2400011325/rom_kinematics_final
+cd "$(dirname "$0")"
 source ./env_gpu.sh
 until grep -q "FINAL DONE" runs/gpu_final.log 2>/dev/null; do sleep 120; done
 echo "=== 补跑无效评测 $(date +%H:%M:%S) ==="

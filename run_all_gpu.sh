@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-cd /home/stu2026/stu2400011325/rom_kinematics_final
+cd "$(dirname "$0")"
 source ./env_gpu.sh
 for space in rank_d lambda sigma; do
   echo "=== $space $(date +%H:%M:%S) ==="

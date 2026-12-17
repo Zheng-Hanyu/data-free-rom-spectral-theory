@@ -1,0 +1,13 @@
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+uniform_d8_lam0.5_sig0.01_L1_s0              r_eff(pt)=8.00 r_eff(mean)=8.00 pred_m=8 trG=0.1587 E=0.074 stretch=0.996
+uniform_d8_lam0.5_sig10.0_L1_s0              r_eff(pt)=8.00 r_eff(mean)=8.00 pred_m=8 trG=27.3126 E=12.802 stretch=0.413
+uniform_d8_lam8.0_sig0.1_L1_s0               r_eff(pt)=8.00 r_eff(mean)=8.00 pred_m=8 trG=1.5893 E=0.744 stretch=0.997
+three_soft_d8_lam0.5_sig0.001_L1_s0          r_eff(pt)=7.79 r_eff(mean)=7.79 pred_m=8 trG=0.0152 E=0.355 stretch=0.975
+three_soft_d8_lam0.5_sig1.0_L1_s0            r_eff(pt)=nan r_eff(mean)=nan pred_m=3 trG=10.3162 E=5.690 stretch=0.848
+three_soft_d8_lam8.0_sig0.01_L1_s0           r_eff(pt)=7.90 r_eff(mean)=7.90 pred_m=8 trG=0.1537 E=3.617 stretch=0.984
+three_soft_d8_lam8.0_sig10.0_L1_s0           r_eff(pt)=nan r_eff(mean)=nan pred_m=3 trG=123.0007 E=66.399 stretch=0.902
+geometric_d8_lam0.5_sig0.1_L1_s0             r_eff(pt)=3.89 r_eff(mean)=nan pred_m=4 trG=1.4573 E=1.869 stretch=0.911
+geometric_d8_lam8.0_sig0.001_L1_s0           r_eff(pt)=8.00 r_eff(mean)=8.00 pred_m=8 trG=0.0159 E=0.208 stretch=0.998
+geometric_d8_lam8.0_sig1.0_L1_s0             r_eff(pt)=nan r_eff(mean)=nan pred_m=4 trG=14.9465 E=24.791 stretch=0.978
+
+wrote runs/e4/results_2of6.json

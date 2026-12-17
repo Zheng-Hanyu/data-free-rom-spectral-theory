@@ -1,0 +1,26 @@
+=== method comparison 200k 03:33:57 ===
+10 jobs, GPUs [1, 2, 3, 4, 5, 6]
+[start] bistable_fixed_d8_s0_iters200000 on GPU 1 (pid 2313394)
+[start] bistable_fixed_d8_s1_iters200000 on GPU 2 (pid 2313395)
+[start] bistable_fae_d8_s0_iters200000 on GPU 3 (pid 2313396)
+[start] bistable_fae_d8_s1_iters200000 on GPU 4 (pid 2313397)
+[start] bistable_paas_d8_s0_iters200000 on GPU 5 (pid 2313398)
+[start] bistable_paas_d8_s1_iters200000 on GPU 6 (pid 2313399)
+[FAIL] bistable_fae_d8_s0_iters200000 (10s, 4 queued)
+[FAIL] bistable_fae_d8_s1_iters200000 (10s, 4 queued)
+[start] bistable_paas_shuffle_d8_s0_iters200000 on GPU 3 (pid 2315663)
+[start] bistable_paas_shuffle_d8_s1_iters200000 on GPU 4 (pid 2315664)
+[done] bistable_fixed_d8_s0_iters200000 (1660s, 2 queued)
+[start] bistable_combined_d8_s0_iters200000 on GPU 1 (pid 2442758)
+[FAIL] bistable_combined_d8_s0_iters200000 (10s, 1 queued)
+[start] bistable_combined_d8_s1_iters200000 on GPU 1 (pid 2443766)
+[FAIL] bistable_combined_d8_s1_iters200000 (10s, 0 queued)
+[done] bistable_fixed_d8_s1_iters200000 (1735s, 0 queued)
+[done] bistable_paas_d8_s0_iters200000 (1735s, 0 queued)
+[done] bistable_paas_shuffle_d8_s1_iters200000 (1730s, 0 queued)
+[done] bistable_paas_d8_s1_iters200000 (1745s, 0 queued)
+[done] bistable_paas_shuffle_d8_s0_iters200000 (1740s, 0 queued)
+
+finished: 6 ok, 4 failed
+failed: bistable_fae_d8_s0_iters200000, bistable_fae_d8_s1_iters200000, bistable_combined_d8_s0_iters200000, bistable_combined_d8_s1_iters200000
+=== queue2 done 04:03:07 ===

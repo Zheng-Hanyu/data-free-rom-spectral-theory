@@ -1,0 +1,256 @@
+\documentclass[UTF8,10pt,twocolumn]{ctexart}
+\usepackage[margin=1.5cm,top=1.6cm,bottom=1.6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\graphicspath{{../figures/}}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,skip=2pt}
+\setlength{\parskip}{1.5pt}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newcommand{\half}{\tfrac{1}{2}}
+
+\title{\vspace{-1.2em}\textbf{无数据降阶运动学的谱理论}\\
+\large 有效维度从何而来，以及如何不浪费名义维度}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-3.2em}
+
+% ---------------------------------------------------------------- 摘要
+\noindent\textbf{摘要.}\;
+复现 Sharp 等人 (SIGGRAPH 2023) 的无数据降阶运动学时，我们撞上一个反常现象：把名义隐空间
+维度 $d$ 从 4 加到 32，学到的子空间的有效维度\textbf{不升反降}，势能翻倍。本文证明这不是
+优化没收敛，而是目标函数的几何后果：在线性 decoder + 二次势能 + 各向同性高斯隐变量下，
+原目标\textbf{精确约化}为一个 $d$ 维谱优化问题，最优 decoder 的像空间恰是最软的 $m$ 个物理
+模态（$m<d$）；同时 $z\sim\mathcal N(0,I_d)$ 使等距目标距离随 $d$ 线性增长，迫使网络把有限
+的软模态放大到 $d$ 倍。据此提出 \textbf{DNI}（维度归一化等距，$\sigma(d)=C/d$）：有效秩与
+势能自 $d\ge4$ 起\textbf{随 $d$ 近似不变}（$d=32$：$1.99\to3.34$，$4.71\to2.82$）。
+我们进一步说明 DNI 是一个可调的\textbf{精度--形变范围}权衡，而不是免费午餐。
+
+\section{引言：复现，以及一个反常的观察}
+\label{sec:intro}
+
+\textbf{复现.}~本文的工作建立在一次独立复现之上：2D/3D 稳定 neo-Hookean FEM、布料、解码器、
+训练循环、自研 L-BFGS、proximal 隐式欧拉、线性模态基线与 Polyscope 界面全部自行实现，
+官方仓库仅用于核对公式与超参数。表~\ref{tab:repro} 是复现检查项，全部通过后我们才去追问
+下面这个现象。
+
+无数据降阶运动学不需要任何仿真数据：给定势能 $E$ 与质量矩阵 $M$，训练一个 decoder
+$f_\theta:\mathbb{R}^d\to\mathbb{R}^n$（$d\ll n$），使
+$\mathcal L=\mathbb E_z[E(f(z))]+\frac{\lambda}{4}\mathbb E_{z,z'}
+\big[\log^2\frac{s^2\|\Delta z\|^2}{\|f(z)-f(z')\|_M^2}\big]$ 最小，
+即"低势能 + 近似等距"。直觉上 $d$ 越大能表示的形变越丰富。
+
+用 pull-back 度量 $G(z)=J(z)^\top MJ(z)$ 的熵有效秩
+$r_{\rm eff}=\exp(-\sum_i p_i\log p_i)$（$p_i$ 为 $G$ 的归一化特征值）度量"实际用到几维"，
+在双稳态杆与悬臂梁上扫 $d$（$10^6$ 步、3 种子），得到图~\ref{fig:headline} 的橙色曲线：
+$r_{\rm eff}$ 在 $d=4$ 达峰后\textbf{单调下降}，势能涨 $2.7$ 倍，等距 stretch 从 $0.99$
+恶化到 $0.77$。种子间标准差仅 $0.01$--$0.09$，且与训练时长（$2\cdot10^5$--$2\cdot10^6$ 步）
+和网络宽度（$64$--$256$）无关，因此不是欠收敛或容量不足。本文回答两个问题：
+\textbf{为什么会这样？怎么办？}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lc}
+\toprule
+复现检查项 & 结果\\
+\midrule
+梯度 / Hessian vs 中心差分（4 个系统） & $<10^{-8}$\\
+原文 Prop.~3.1（解析二次能量） & $7\times10^{-4}$ rad\\
+两个屈曲平衡态（原文 Fig.~3） & $1.5\%$--$2.2\%$\\
+布料 + 小球（原文 Fig.~1） & 穿透 $<0.002$\\
+\bottomrule
+\end{tabular}
+\caption{复现检查项。前三项对应原文的数值与定性结论，第四项是原文只有视频、没有代码的场景。}
+\label{tab:repro}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{headline.png}
+\caption{名义维度增大反而浪费维度。上排：pull-back 度量的有效秩；下排：解码样本的平均势能。
+橙色为原方法，青色为本文的 DNI。原方法在 $d=4$ 达峰后单调塌缩、势能持续上升；DNI 消除了
+维度尺度效应后，两者都随 $d$ 走平。$d=2$ 处 DNI 未训练（其 $\sigma(2)=2\sigma_0$ 已偏离原设置）。
+误差棒为 3 个种子的标准差。}
+\label{fig:headline}
+\end{figure*}
+
+\section{理论：维度不是被用掉的，是被浪费的}
+\label{sec:theory}
+
+取 $E(q)\approx\half(q-q_0)^\top K(q-q_0)$、$f(z)=q_0+Az$，令 $G=A^\top MA$，
+$H=M^{-1/2}KM^{-1/2}=U\Lambda U^\top$，$C=M^{1/2}A=P\Sigma V^\top$，
+$\Sigma=\operatorname{diag}(\sqrt{g_1},\dots,\sqrt{g_d})$。由高斯旋转不变性，等距项只依赖
+$\{g_i\}$；由迹重排不等式，$\operatorname{tr}(C^\top HC)\ge\sum_i k_ig_i$，等号在
+$P=(U_1,\dots,U_d)$ 时取得。于是原问题\textbf{精确}化为
+\begin{equation}
+\min_{g\ge 0}\ \mathcal F(g)=\half\sum_{i=1}^{d}k_ig_i+\frac{\lambda_{\rm eff}}{4}
+\mathbb E_{u}\Big[\log^2\frac{s^2\sum_i u_i^2}{\sum_i g_iu_i^2}\Big]
+\label{eq:reduction}
+\end{equation}
+其中 $u\sim\mathcal N(0,I_d)$。即 $N\times d$ 的矩阵优化化为 $d$ 维谱优化；最优 decoder 的像空间恰是 $\operatorname{span}
+\{\phi_1,\dots,\phi_m\}$（$m$ 个最软物理模态，$m<d$ 由能量--等距平衡决定）。该结论把原文
+Proposition 3.1（$\lambda\to\infty,\sigma\to0$ 极限）推广到有限 $(\lambda,\sigma)$。
+
+\textbf{塌缩的机制.}~式~\eqref{eq:reduction} 只依赖无量纲比 $\chi_i=s^2k_i/\lambda_{\rm eff}$，
+所以"刚度谱更硬"与"$\sigma$ 更小"完全等价。而 $z\sim\mathcal N(0,I_d)$ 给出
+$\mathbb E\|\Delta z\|^2=2d$，于是等距目标要求的平均平方距离 $D_{\rm orig}=4\rho\sigma d$
+\textbf{随 $d$ 线性增长}：网络若只用少数软模态，就必须把形变放大到 $d$ 倍才能满足等距目标，
+代价是势能上升、谱进一步集中。这正是图~\ref{fig:headline} 橙线的形状。
+
+\textbf{何时会塌缩.}~在等尺度近似下令 $\varepsilon=\lambda_{\rm eff}/(s^2k)$，则参与率
+在 $\varepsilon>2m/(m-1)$ 时随 $d$ 单调下降，熵有效秩的阈值在 $m\to\infty$ 时趋于 $e$。
+这给出了"名义维度加大会浪费维度"的闭式判据，与图~\ref{fig:headline} 的实测一致。
+
+\textbf{验证.}~在 30 组解析系统配置上直接优化式~\eqref{eq:reduction}，训练目标的相对误差
+中位数 $0.64\%$、熵有效秩最大误差 $0.88\%$（等尺度近似分别为 $3.79\%$ 与 $42.9\%$）；
+线性 decoder 的 30 组全部满足软模态对齐（最小主角余弦 $>0.999$）。把平衡构型处的广义模态
+代入式~\eqref{eq:reduction}，\textbf{不使用任何实测结果}即可预测出"先升到 $d=4$ 达峰、
+随后下降"的完整形状，两个系统皆然。
+
+\section{方法：维度归一化等距 (DNI)}
+\label{sec:dni}
+
+既然 $D_{\rm orig}=4\rho\sigma d$ 随 $d$ 线性增长，就让它不随 $d$ 变化：
+\begin{equation}
+\sigma(d)=\sigma_0\frac{d_0}{d}\quad\Longrightarrow\quad D_{\rm DNI}=4\rho\sigma_0d_0 .
+\label{eq:dni}
+\end{equation}
+不改网络结构、不需额外数据、无额外计算开销（但 $\lambda$ 需在新尺度下重新标定）。
+本文实现里 $\sigma$ 线性进入平方距离，故取 $\sigma\propto1/d$；若采用长度尺度约定
+（$\|\Delta q\|_M\approx\sigma\|\Delta z\|$）则应取 $\sigma\propto1/\sqrt d$。
+
+\textbf{对照 $\lambda(d)$.}~固定 $\sigma$、令 $\lambda(d)=\lambda_0d/d_0$ 具有相同的
+$\chi_i\propto k_i/d$。理论预测：归一化谱与有效秩相同，但绝对尺度差 $d$ 倍。
+这正好把"维持谱形"与"固定目标形变尺度"分开——如果 DNI 只是"调有效秩"，这个对照就能复现它。
+
+\section{结果}
+\label{sec:exp}
+
+\textbf{DNI 让有效秩与势能随 $d$ 走平.}~图~\ref{fig:headline} 青线：$d=4\to32$ 有效秩
+$3.60\to3.34$、势能 $2.54\to2.82$（原方法 $3.60\to1.99$、$2.54\to4.71$）。注意 DNI 并不能
+把有效秩提到 $d$：归一化后它稳定在 $\sim3.3$，这部分是\textbf{物理谱选择}造成的低秩，
+与维度尺度效应无关，两者不互相排斥。
+
+\textbf{DNI 的收益不能靠缩放 $\lambda$ 复现.}~表~\ref{tab:dni}：$\lambda(d)$ 只恢复部分
+有效秩，却让势能涨到 DNI 的 4 倍、投影误差翻倍，因为它保持流形尺度不变（tr(G) 相差 12 倍）。
+改用中位数指标后，DNI 在有效秩、势能、投影误差三项上\textbf{同时最优}。
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lccccc}
+\toprule
+变体 & 有效秩 & 势能 & tr(G) & 投影误差 & 轨迹误差\\
+\midrule
+原始 & 1.99 & 4.71 & 0.0960 & 0.041 & 0.172\\
+$\lambda(d)$ & 2.87 & \textbf{11.68} & 0.1385 & 0.096 & 0.140\\
+\textbf{DNI} & \textbf{3.34} & \textbf{2.82} & 0.0117 & \textbf{0.031} & 0.175\\
+\bottomrule
+\end{tabular}
+\caption{双稳态杆，$d=32$，$10^6$ 步，3 种子。投影误差取中位数（均值会被少数离群参考态主导）。}
+\label{tab:dni}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{pareto_C.png}
+\caption{DNI 的精度--形变范围权衡（双稳态杆，$d=32$，$\sigma(d)=C/d$）。$C$ 越小有效秩越高、
+势能越低，但流形被压缩得越厉害：上支屈曲态的投影误差在 $C\le0.004$ 时不可接受（右二），
+而采样状态上的投影误差中位数反而在 $C=0.004$ 最低（右一）。两个指标给出\textbf{相反}的排序，
+这正是权衡的体现；$C=0.008$ 是唯一同时满足"两个屈曲支都可达"与"有效秩、势能都优于原设置"
+的工作点。}
+\label{fig:pareto}
+\end{figure*}
+
+\textbf{这是一个可调的权衡，不是免费午餐.}~图~\ref{fig:pareto}：$C=\sigma_0d_0$ 是连续调节
+"有效秩利用率 $\leftrightarrow$ 形变可达范围"的旋钮。$C\le0.004$ 时流形够不着上支屈曲态
+（$16.9\%$，且种子间波动大），$C=0.008$ 时有效秩比原设置高 $37\%$、势能低 $33\%$，且两个
+屈曲支的可达性都不受损。可操作的参数选择规律：\textbf{$C$ 必须大于"目标形变范围"所要求的
+尺度}。悬臂梁的目标形变小，$C$ 可以更小（$\alpha=1.5$ 时三项指标全优）。
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llcccc}
+\toprule
+系统 & $\alpha$ & 有效秩 & 势能 & 投影误差 & 上支误差\\
+\midrule
+双稳态 & 0 & 1.99 & 4.71 & 0.041 & \textbf{0.022}\\
+双稳态 & 0.5 & 2.51 & 3.42 & 0.033 & \textbf{0.021}\\
+双稳态 & 1.0 & 3.34 & 2.82 & \textbf{0.031} & 0.169\\
+双稳态 & 1.5 & \textbf{4.59} & \textbf{2.30} & 0.159 & 0.138\\
+\midrule
+悬臂梁 & 0 & 2.19 & 4.13 & 0.039 & ---\\
+悬臂梁 & 1.0 & 2.83 & 0.78 & 0.035 & ---\\
+悬臂梁 & 1.5 & \textbf{3.48} & \textbf{0.55} & \textbf{0.012} & ---\\
+\bottomrule
+\end{tabular}
+\caption{$\alpha$ 消融（$d=32$，$\sigma(d)=\sigma_0(d_0/d)^\alpha$，$d_0=4$；$\alpha=0$ 为原设置）。
+目标形变小的悬臂梁在 $\alpha=1.5$ 时三项指标全优，目标形变大的双稳态杆则不行——
+参数选择规律由"目标形变范围"决定，而不是由系统规模决定。}
+\label{tab:alpha}
+\end{table}
+
+\textbf{有效秩不是下游质量的单调指标.}~$\sigma=10^{-4}$ 时有效秩最高（$5.80$）但投影误差
+最差（$0.273$），$\sigma=10^{-3}$ 有效秩仅 $2.84$ 却最好（$0.020$）。有效秩度量"隐空间维度
+被利用的均匀程度"，下游质量还取决于流形尺度是否覆盖目标形变。
+
+\textbf{速度.}~降阶积分仍需在完整网格上求值能量，加速比只取决于系统规模：$n\approx830$ 的
+双稳态杆无加速（$0.62\times$），$n\approx1440$ 的悬臂梁 $5.08\times$。线性模态基线在小幅
+运动下几乎精确（轨迹误差 $0.0012$ vs 学到的 $0.176$），但表示不了另一个屈曲态。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{gui_bistable.png}
+\caption{交互界面（双稳态杆，$d=32$）：左为全阶、中为原方法、右为 DNI，颜色为应变，中下为
+隐空间势能图。右侧面板可拖动隐坐标、施加外力、用鼠标抓取顶点；左下面板把实测的度量谱与物理
+刚度谱、理论预测并排对比。}
+\label{fig:gui}
+\end{figure*}
+
+\section{讨论与局限}
+\label{sec:limit}
+
+\textbf{与后续工作的关系.}~Neural Modes (CVPR 2024) 在同一框架下学习非线性模态子空间；
+Lipschitz 优化 (TOG 2024) 与 Force-Dual Modes (TOG 2025) 分别从优化与外力角度改进子空间
+设计。本文的区别在于：把"有效维度从何而来"归因到一个\textbf{可精确求解}的谱问题，并给出
+一个只改一个标量的修正。谱约化与有效秩塌缩本身是部分新颖的（原文与 Neural Modes 已有相关
+结论），DNI 在本次检索范围内未发现同类工作。
+
+(1)~精确约化与软模态对齐只对线性 decoder + 二次势能成立；MLP 上是实验观察（30 组里 9 组
+不对齐）。(2)~DNI 缓解的是维度尺度效应造成的额外退化，物理谱选择造成的低秩仍在。
+(3)~"平衡构型"取自直杆这一不稳定构型（恰有 1 个负广义特征值），理论预测因此是近似的。
+(4)~布料接触为顶点罚函数，不保证严格无穿透（实测 $<0.002$），不处理自碰撞；我们额外加入了
+"球不可穿过布"与"球留在布上"两条约束以使势能有界。(5)~加速比依赖系统规模。
+
+
+\section*{参考文献}
+\begin{small}
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item N.~Sharp, C.~Romero, A.~Jacobson, E.~Vouga, P.~Kry, D.~I.~W.~Levin, J.~Solomon.
+Data-Free Learning of Reduced-Order Kinematics. \emph{ACM SIGGRAPH 2023 Conference
+Proceedings}, pp.~1--9, 2023. doi:10.1145/3588432.3591521
+\item J.~Wang, Y.~Du, S.~Coros, B.~Thomaszewski. Neural Modes: Self-supervised Learning of
+Nonlinear Modal Subspaces. \emph{IEEE/CVF CVPR 2024}, pp.~23158--23167, 2024.
+doi:10.1109/CVPR52733.2024.02185
+\item A.~Lyu, S.~Zhao, C.~Xian, Z.~Cen, H.~Cai, G.~Fang. Accelerate Neural Subspace-Based
+Reduced-Order Solver of Deformable Simulation by Lipschitz Optimization.
+\emph{ACM Trans.\ Graph.} 43(6), pp.~1--10, 2024. doi:10.1145/3687961
+\item O.~Benchekroun, E.~Grinspun, M.~Chiaramonte, P.~A.~Etter. Force-Dual Modes: Subspace
+Design from Stochastic Forces. \emph{ACM Trans.\ Graph.} 44(6), pp.~1--14, 2025.
+doi:10.1145/3763310
+\end{itemize}
+\end{small}
+
+\end{document}

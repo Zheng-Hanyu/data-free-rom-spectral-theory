@@ -1,0 +1,21 @@
+system=bistable n_free=830 cfg={"system": "bistable", "seed": 33, "latent_dim": 8, "width": 128, "n_layers": 5, "lr": 0.0001, "decay_every": 250000, "decay_frac": 0.5, "batch_size": 32, "n_iters": 200000, "block_size": 1000, "sigma": 0.001, "lam": 0.5, "beta": 0.0, "n_local": 0, "schedule": "fixed", "eval_seed": 2027, "val_size": 64, "sampling": "uniform", "schedule_kwargs": {"refine_frac": 0.8}, "settle": 0}
+[    1000] rho=0.000 loss=2.8574e+00 E=2.5941e+00 stretch=1.000 inv=0.000 r_eff=1.00 t=9s
+[   11000] rho=0.062 loss=3.1901e+00 E=1.8757e+00 stretch=1.061 inv=0.000 r_eff=3.81 t=11s
+[   21000] rho=0.125 loss=3.0868e+00 E=2.0425e+00 stretch=0.982 inv=0.000 r_eff=4.24 t=12s
+[   31000] rho=0.188 loss=3.2715e+00 E=2.2527e+00 stretch=0.976 inv=0.000 r_eff=4.22 t=13s
+[   41000] rho=0.250 loss=3.4734e+00 E=2.4007e+00 stretch=0.975 inv=0.000 r_eff=4.07 t=15s
+[   51000] rho=0.312 loss=3.6644e+00 E=2.4992e+00 stretch=0.945 inv=0.000 r_eff=3.98 t=16s
+[   61000] rho=0.375 loss=3.8835e+00 E=2.6249e+00 stretch=0.944 inv=0.000 r_eff=3.88 t=17s
+[   71000] rho=0.438 loss=4.0560e+00 E=2.7477e+00 stretch=0.948 inv=0.000 r_eff=3.70 t=19s
+[   81000] rho=0.500 loss=4.2116e+00 E=2.8484e+00 stretch=0.953 inv=0.000 r_eff=3.58 t=20s
+[   91000] rho=0.562 loss=4.3689e+00 E=2.8741e+00 stretch=0.923 inv=0.000 r_eff=3.47 t=21s
+[  101000] rho=0.625 loss=4.5286e+00 E=2.9038e+00 stretch=0.923 inv=0.000 r_eff=3.35 t=23s
+[  111000] rho=0.688 loss=4.6574e+00 E=3.0213e+00 stretch=0.939 inv=0.000 r_eff=3.23 t=24s
+[  121000] rho=0.750 loss=4.7833e+00 E=3.0758e+00 stretch=0.932 inv=0.000 r_eff=3.17 t=25s
+[  131000] rho=0.812 loss=4.9279e+00 E=3.1256e+00 stretch=0.940 inv=0.000 r_eff=3.04 t=27s
+[  141000] rho=0.875 loss=5.0286e+00 E=3.1489e+00 stretch=0.913 inv=0.000 r_eff=3.02 t=28s
+[  151000] rho=0.938 loss=5.1262e+00 E=3.2034e+00 stretch=0.935 inv=0.000 r_eff=2.90 t=29s
+[  161000] rho=1.000 loss=5.2422e+00 E=3.2534e+00 stretch=0.933 inv=0.000 r_eff=2.84 t=31s
+[  171000] rho=1.000 loss=5.2109e+00 E=3.2319e+00 stretch=0.948 inv=0.000 r_eff=2.78 t=32s
+[  181000] rho=1.000 loss=5.1881e+00 E=3.2996e+00 stretch=0.949 inv=0.000 r_eff=2.79 t=33s
+[  191000] rho=1.000 loss=5.1989e+00 E=3.2613e+00 stretch=0.934 inv=0.000 r_eff=2.83 t=35s

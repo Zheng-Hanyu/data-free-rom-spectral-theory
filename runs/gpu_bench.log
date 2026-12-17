@@ -1,0 +1,10 @@
+=== 性能基准 11:32:23 ===
+bistable_fixed_d4_s11_iters1000000         d= 4 E*=+2.1769 full     1.0 ms (it   1.1) | reduced     1.1 ms (it   2.3) |  0.89x | traj err 0.1806
+bistable_fixed_d32_s11_iters1000000        d=32 E*=+2.1774 full     0.8 ms (it   1.1) | reduced     1.3 ms (it  17.6) |  0.62x | traj err 0.1756
+bistable_fixed_d32_s11_iters1000000_sigm   d=32 E*=+2.1777 full     1.0 ms (it   1.3) | reduced     1.3 ms (it  12.7) |  0.76x | traj err 0.1849
+cantilever_fixed_d32_s11_iters1000000      d=32 E*=-0.0022 full     9.7 ms (it  69.4) | reduced     1.9 ms (it  14.6) |  5.08x | traj err 0.1077
+cantilever_fixed_d32_s11_iters1000000_si   d=32 E*=+0.0021 full     7.7 ms (it  51.6) | reduced     3.0 ms (it  22.3) |  2.57x | traj err 0.0765
+bistable_modal_d32                         d=32 E*=+2.1780 full     1.4 ms (it   1.0) | reduced     1.0 ms (it   1.1) |  1.32x | traj err 0.0012
+cantilever_modal_d32                       d=32 E*=+0.0102 full     9.2 ms (it  54.0) | reduced     2.0 ms (it  10.3) |  4.48x | traj err 0.0875
+wrote runs/benchmark.json
+=== BENCH DONE 11:33:38 ===

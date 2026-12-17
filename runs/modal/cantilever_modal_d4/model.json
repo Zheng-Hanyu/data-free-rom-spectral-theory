@@ -1,0 +1,20 @@
+{
+  "system": "cantilever",
+  "method": "linear_modal",
+  "schedule": "none",
+  "latent_dim": 4,
+  "seed": 0,
+  "lam": null,
+  "sigma": null,
+  "batch_size": 32,
+  "n_layers": 1,
+  "width": 0,
+  "cloth_n": 33,
+  "modal_eigs": [
+    2.5510837047780885,
+    3.309898292108175,
+    63.59014156565327,
+    85.29951694962001
+  ],
+  "equilibrium_energy": -0.02085137367248535
+}

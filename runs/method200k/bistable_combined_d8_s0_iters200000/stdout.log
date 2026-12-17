@@ -1,0 +1,11 @@
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+system=bistable n_free=830 cfg={"system": "bistable", "seed": 0, "latent_dim": 8, "width": 128, "n_layers": 5, "lr": 0.0001, "decay_every": 250000, "decay_frac": 0.5, "batch_size": 32, "n_iters": 200000, "block_size": 1000, "sigma": 0.001, "lam": 0.5, "beta": 0.0, "n_local": 0, "schedule": "adaptive", "eval_seed": 2027, "val_size": 64, "sampling": "paas", "schedule_kwargs": {"refine_frac": 0.8}, "paas": {"pool_size": 512, "eta": 0.25, "tau": 1.0, "h": 0.01, "n_dirs": 2, "w_distort": 0.3333333333333333, "w_energy": 0.3333333333333333, "w_degenerate": 0.3333333333333333, "update_every": 500, "warmup_frac": 0.05, "polish_frac": 0.15, "inv_tol": 0.01, "shuffle_scores": false, "r2_max": null}, "settle": 0}
+Traceback (most recent call last):
+  File "/home/stu2026/stu2400011325/rom_kinematics_final/scripts/train.py", line 131, in <module>
+    main()
+  File "/home/stu2026/stu2400011325/rom_kinematics_final/scripts/train.py", line 127, in main
+    train(system, cfg, args.out, base=base)
+  File "/home/stu2026/stu2400011325/rom_kinematics_final/scripts/../src/romkin/learning/trainer.py", line 149, in train
+    rho = schedule.rho(step, cfg["n_iters"], metrics)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'float' object is not callable

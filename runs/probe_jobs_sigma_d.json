@@ -1,0 +1,6 @@
+[
+ {"system":"bistable","method":"fixed","latent_dim":2,"seed":0,"iters":200000,"sigma":0.004},
+ {"system":"bistable","method":"fixed","latent_dim":4,"seed":0,"iters":200000,"sigma":0.002},
+ {"system":"bistable","method":"fixed","latent_dim":8,"seed":0,"iters":200000,"sigma":0.001},
+ {"system":"bistable","method":"fixed","latent_dim":16,"seed":0,"iters":200000,"sigma":0.0005}
+]

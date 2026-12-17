@@ -1,0 +1,52 @@
+=== C sensitivity 09:55:25 ===
+9 jobs, GPUs [1, 2, 3, 4, 5]
+[start] bistable_fixed_d32_s11_iters1000000_sigma_dnorm2.0 on GPU 1 (pid 885218)
+[start] bistable_fixed_d32_s11_iters1000000_sigma_dnorm8.0 on GPU 2 (pid 885219)
+[start] bistable_fixed_d32_s11_iters1000000_sigma_dnorm16.0 on GPU 3 (pid 885220)
+[start] bistable_fixed_d32_s22_iters1000000_sigma_dnorm2.0 on GPU 4 (pid 885221)
+[start] bistable_fixed_d32_s22_iters1000000_sigma_dnorm8.0 on GPU 5 (pid 885222)
+[done] bistable_fixed_d32_s11_iters1000000_sigma_dnorm8.0 (150s, 4 queued)
+[done] bistable_fixed_d32_s11_iters1000000_sigma_dnorm16.0 (150s, 4 queued)
+[done] bistable_fixed_d32_s22_iters1000000_sigma_dnorm2.0 (150s, 4 queued)
+[done] bistable_fixed_d32_s22_iters1000000_sigma_dnorm8.0 (150s, 4 queued)
+[start] bistable_fixed_d32_s22_iters1000000_sigma_dnorm16.0 on GPU 2 (pid 901949)
+[start] bistable_fixed_d32_s33_iters1000000_sigma_dnorm2.0 on GPU 3 (pid 901950)
+[start] bistable_fixed_d32_s33_iters1000000_sigma_dnorm8.0 on GPU 4 (pid 901951)
+[start] bistable_fixed_d32_s33_iters1000000_sigma_dnorm16.0 on GPU 5 (pid 901953)
+[done] bistable_fixed_d32_s11_iters1000000_sigma_dnorm2.0 (155s, 0 queued)
+[done] bistable_fixed_d32_s22_iters1000000_sigma_dnorm16.0 (150s, 0 queued)
+[done] bistable_fixed_d32_s33_iters1000000_sigma_dnorm2.0 (150s, 0 queued)
+[done] bistable_fixed_d32_s33_iters1000000_sigma_dnorm8.0 (150s, 0 queued)
+[done] bistable_fixed_d32_s33_iters1000000_sigma_dnorm16.0 (150s, 0 queued)
+
+finished: 9 ok, 0 failed
+=== CSENS DONE 10:00:25 ===
+bistable_fixed_d32_s11_iters1000000_sigma_dnor   d=32  上支   3.01%  下支   3.96%
+wrote runs/jobs_Csens/bistable_fixed_d32_s11_iters1000000_sigma_dnorm16.0/branches.json
+bistable_fixed_d32_s11_iters1000000_sigma_dnor   d=32  上支  90.87%  下支   2.18%
+wrote runs/jobs_Csens/bistable_fixed_d32_s11_iters1000000_sigma_dnorm2.0/branches.json
+bistable_fixed_d32_s11_iters1000000_sigma_dnor   d=32  上支   1.26%  下支   1.11%
+wrote runs/jobs_Csens/bistable_fixed_d32_s11_iters1000000_sigma_dnorm8.0/branches.json
+bistable_fixed_d32_s22_iters1000000_sigma_dnor   d=32  上支   2.24%  下支   2.16%
+wrote runs/jobs_Csens/bistable_fixed_d32_s22_iters1000000_sigma_dnorm16.0/branches.json
+bistable_fixed_d32_s22_iters1000000_sigma_dnor   d=32  上支   0.42%  下支  24.44%
+wrote runs/jobs_Csens/bistable_fixed_d32_s22_iters1000000_sigma_dnorm2.0/branches.json
+bistable_fixed_d32_s22_iters1000000_sigma_dnor   d=32  上支   1.30%  下支   1.12%
+wrote runs/jobs_Csens/bistable_fixed_d32_s22_iters1000000_sigma_dnorm8.0/branches.json
+bistable_fixed_d32_s33_iters1000000_sigma_dnor   d=32  上支   1.84%  下支   3.26%
+wrote runs/jobs_Csens/bistable_fixed_d32_s33_iters1000000_sigma_dnorm16.0/branches.json
+bistable_fixed_d32_s33_iters1000000_sigma_dnor   d=32  上支  29.47%  下支   1.50%
+wrote runs/jobs_Csens/bistable_fixed_d32_s33_iters1000000_sigma_dnorm2.0/branches.json
+bistable_fixed_d32_s33_iters1000000_sigma_dnor   d=32  上支   1.93%  下支   1.61%
+wrote runs/jobs_Csens/bistable_fixed_d32_s33_iters1000000_sigma_dnorm8.0/branches.json
+9 models to evaluate
+[ok] bistable_fixed_d32_s11_iters1000000_sigma_dnorm16.0 (165s, 4 left)
+[ok] bistable_fixed_d32_s11_iters1000000_sigma_dnorm2.0 (165s, 4 left)
+[ok] bistable_fixed_d32_s11_iters1000000_sigma_dnorm8.0 (165s, 4 left)
+[ok] bistable_fixed_d32_s22_iters1000000_sigma_dnorm16.0 (165s, 4 left)
+[ok] bistable_fixed_d32_s22_iters1000000_sigma_dnorm2.0 (170s, 0 left)
+[ok] bistable_fixed_d32_s22_iters1000000_sigma_dnorm8.0 (150s, 0 left)
+[ok] bistable_fixed_d32_s33_iters1000000_sigma_dnorm16.0 (150s, 0 left)
+[ok] bistable_fixed_d32_s33_iters1000000_sigma_dnorm2.0 (150s, 0 left)
+[ok] bistable_fixed_d32_s33_iters1000000_sigma_dnorm8.0 (150s, 0 left)
+=== CSENS EVAL DONE 10:09:49 ===

@@ -1,0 +1,22 @@
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+system=cantilever n_free=1440 cfg={"system": "cantilever", "seed": 0, "latent_dim": 2, "width": 128, "n_layers": 5, "lr": 0.0001, "decay_every": 250000, "decay_frac": 0.5, "batch_size": 32, "n_iters": 20000, "block_size": 1000, "sigma": 0.5, "lam": 0.5, "beta": 0.0, "n_local": 0, "schedule": "linear", "eval_seed": 2027, "val_size": 64, "sampling": "uniform", "settle": 0}
+[    1000] rho=0.000 loss=1.3367e-02 E=1.1778e-02 stretch=1.000 inv=0.000 r_eff=1.00 t=49s
+[    2000] rho=0.050 loss=4.6016e+01 E=5.3433e+00 stretch=0.648 inv=0.002 r_eff=1.51 t=92s
+[    3000] rho=0.100 loss=1.2721e+01 E=5.7826e+00 stretch=0.654 inv=0.004 r_eff=1.69 t=135s
+[    4000] rho=0.150 loss=1.1416e+01 E=6.0364e+00 stretch=0.667 inv=0.004 r_eff=1.78 t=178s
+[    5000] rho=0.200 loss=1.1206e+01 E=6.0201e+00 stretch=0.652 inv=0.004 r_eff=1.80 t=222s
+[    6000] rho=0.250 loss=1.1594e+01 E=6.2500e+00 stretch=0.632 inv=0.005 r_eff=1.80 t=265s
+[    7000] rho=0.300 loss=1.2437e+01 E=6.6379e+00 stretch=0.608 inv=0.005 r_eff=1.79 t=308s
+[    8000] rho=0.350 loss=1.3369e+01 E=6.9785e+00 stretch=0.582 inv=0.005 r_eff=1.77 t=351s
+[    9000] rho=0.400 loss=1.4537e+01 E=7.0512e+00 stretch=0.557 inv=0.005 r_eff=1.76 t=393s
+[   10000] rho=0.450 loss=1.5481e+01 E=7.2305e+00 stretch=0.537 inv=0.005 r_eff=1.74 t=436s
+[   11000] rho=0.500 loss=1.6288e+01 E=7.5892e+00 stretch=0.521 inv=0.005 r_eff=1.73 t=479s
+[   12000] rho=0.550 loss=1.7291e+01 E=7.6670e+00 stretch=0.504 inv=0.005 r_eff=1.72 t=521s
+[   13000] rho=0.600 loss=1.8150e+01 E=8.0449e+00 stretch=0.493 inv=0.004 r_eff=1.72 t=564s
+[   14000] rho=0.650 loss=1.8956e+01 E=8.1409e+00 stretch=0.478 inv=0.004 r_eff=1.71 t=607s
+[   15000] rho=0.700 loss=1.9923e+01 E=8.3285e+00 stretch=0.464 inv=0.004 r_eff=1.71 t=654s
+[   16000] rho=0.750 loss=2.0568e+01 E=8.5676e+00 stretch=0.453 inv=0.004 r_eff=1.71 t=703s
+[   17000] rho=0.800 loss=2.1450e+01 E=8.9456e+00 stretch=0.448 inv=0.004 r_eff=1.70 t=753s
+[   18000] rho=0.850 loss=2.2250e+01 E=9.1028e+00 stretch=0.435 inv=0.004 r_eff=1.70 t=803s
+[   19000] rho=0.900 loss=2.2882e+01 E=9.3051e+00 stretch=0.428 inv=0.004 r_eff=1.70 t=854s
+[   20000] rho=0.950 loss=2.3705e+01 E=9.5683e+00 stretch=0.420 inv=0.004 r_eff=1.69 t=905s

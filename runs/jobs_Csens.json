@@ -1,0 +1,74 @@
+[
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 32,
+  "seed": 11,
+  "iters": 1000000,
+  "sigma_dnorm": 2.0
+ },
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 32,
+  "seed": 11,
+  "iters": 1000000,
+  "sigma_dnorm": 8.0
+ },
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 32,
+  "seed": 11,
+  "iters": 1000000,
+  "sigma_dnorm": 16.0
+ },
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 32,
+  "seed": 22,
+  "iters": 1000000,
+  "sigma_dnorm": 2.0
+ },
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 32,
+  "seed": 22,
+  "iters": 1000000,
+  "sigma_dnorm": 8.0
+ },
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 32,
+  "seed": 22,
+  "iters": 1000000,
+  "sigma_dnorm": 16.0
+ },
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 32,
+  "seed": 33,
+  "iters": 1000000,
+  "sigma_dnorm": 2.0
+ },
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 32,
+  "seed": 33,
+  "iters": 1000000,
+  "sigma_dnorm": 8.0
+ },
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 32,
+  "seed": 33,
+  "iters": 1000000,
+  "sigma_dnorm": 16.0
+ }
+]

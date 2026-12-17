@@ -1,0 +1,36 @@
+Traceback (most recent call last):
+  File "<PROJECT>/scripts/evaluate.py", line 205, in <module>
+    main()
+  File "<PROJECT>/scripts/evaluate.py", line 153, in main
+    res.update(energy_stats(params, system, z))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT>/scripts/../src/romkin/evaluation/metrics.py", line 22, in energy_stats
+    E = jax.vmap(lambda qq: system.potential_energy(qq, ef))(q)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT>/scripts/../src/romkin/evaluation/metrics.py", line 22, in <lambda>
+    E = jax.vmap(lambda qq: system.potential_energy(qq, ef))(q)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT>/scripts/../src/romkin/physics/base.py", line 55, in potential_energy
+    x = self.to_full(q)
+        ^^^^^^^^^^^^^^^
+  File "<PROJECT>/scripts/../src/romkin/physics/base.py", line 44, in to_full
+    full = full.at[self.free_idx].set(q)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<ROMKIN_HOME>/env_local/lib/python3.11/site-packages/jax/_src/numpy/array_methods.py", line 1208, in set
+    return scatter._scatter_update(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<ROMKIN_HOME>/env_local/lib/python3.11/site-packages/jax/_src/ops/scatter.py", line 90, in _scatter_update
+    return internal_scatter(x, y, dynamic_idx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<ROMKIN_HOME>/env_local/lib/python3.11/site-packages/jax/_src/ops/scatter.py", line 124, in _scatter_impl
+    y = jnp.broadcast_to(y, tuple(indexer.slice_shape),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<ROMKIN_HOME>/env_local/lib/python3.11/site-packages/jax/_src/numpy/lax_numpy.py", line 3120, in broadcast_to
+    return util._broadcast_to(array, shape, sharding=out_sharding)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<ROMKIN_HOME>/env_local/lib/python3.11/site-packages/jax/_src/numpy/util.py", line 282, in _broadcast_to
+    return lax.broadcast_to(arr, shape, sharding)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Incompatible types for broadcasting: input type=float32[3258] and requested type=float32[1866]
+--------------------
+For simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.

@@ -1,0 +1,7 @@
+2 jobs, GPUs [5, 6]
+[start] bistable_fixed_d8_s0_iters200000_lam2.0 on GPU 5 (pid 2230839)
+[start] bistable_fixed_d8_s0_iters200000_lam8.0 on GPU 6 (pid 2230840)
+[done] bistable_fixed_d8_s0_iters200000_lam2.0 (1655s, 0 queued)
+[done] bistable_fixed_d8_s0_iters200000_lam8.0 (1755s, 0 queued)
+
+finished: 2 ok, 0 failed

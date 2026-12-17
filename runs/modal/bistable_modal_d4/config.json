@@ -1,0 +1,20 @@
+{
+  "system": "bistable",
+  "method": "linear_modal",
+  "schedule": "none",
+  "latent_dim": 4,
+  "seed": 0,
+  "lam": null,
+  "sigma": null,
+  "batch_size": 32,
+  "n_layers": 1,
+  "width": 0,
+  "cloth_n": 33,
+  "modal_eigs": [
+    -77.85793340472485,
+    392.7478192946348,
+    471.5393598142517,
+    1341.1392418770126
+  ],
+  "equilibrium_energy": 2.177652597427368
+}

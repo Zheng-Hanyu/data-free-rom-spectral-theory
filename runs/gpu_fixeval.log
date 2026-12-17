@@ -1,0 +1,41 @@
+=== 补跑无效评测 09:14:14 ===
+22 models to evaluate
+[ok] bistable_fixed_d16_s22_iters1000000 (160s, 17 left)
+[ok] bistable_fixed_d16_s33_iters1000000 (160s, 17 left)
+[ok] bistable_fixed_d2_s11_iters1000000 (160s, 17 left)
+[ok] bistable_fixed_d2_s22_iters1000000 (160s, 17 left)
+[ok] bistable_fixed_d2_s33_iters1000000 (160s, 17 left)
+[ok] bistable_fixed_d32_s22_iters1000000 (165s, 12 left)
+[ok] bistable_fixed_d4_s33_iters1000000 (165s, 12 left)
+[ok] bistable_fixed_d8_s33_iters1000000 (165s, 12 left)
+[ok] bistable_fixed_d4_s22_iters1000000 (170s, 9 left)
+[ok] cantilever_fixed_d16_s11_iters1000000 (175s, 8 left)
+[ok] cantilever_fixed_d2_s11_iters1000000 (205s, 7 left)
+[ok] cantilever_fixed_d16_s22_iters1000000 (210s, 6 left)
+[ok] cantilever_fixed_d16_s33_iters1000000 (210s, 6 left)
+[ok] cantilever_fixed_d2_s22_iters1000000 (205s, 6 left)
+[ok] cantilever_fixed_d2_s33_iters1000000 (205s, 3 left)
+[ok] cantilever_fixed_d32_s11_iters1000000 (205s, 2 left)
+[ok] cantilever_fixed_d4_s11_iters1000000 (205s, 1 left)
+[ok] cantilever_fixed_d4_s22_iters1000000 (205s, 1 left)
+[ok] cantilever_fixed_d32_s22_iters1000000 (210s, 0 left)
+[ok] cantilever_fixed_d4_s33_iters1000000 (205s, 0 left)
+[ok] cantilever_fixed_d8_s22_iters1000000 (130s, 0 left)
+[ok] cantilever_fixed_d8_s33_iters1000000 (130s, 0 left)
+0 models to evaluate
+0 models to evaluate
+0 models to evaluate
+0 models to evaluate
+0 models to evaluate
+0 models to evaluate
+8 models to evaluate
+[FAIL] cloth_ball_fixed_d3_s11_cloth_n33_iters1000000_settle200 (10s, 3 left)
+[FAIL] cloth_ball_fixed_d3_s22_cloth_n33_iters1000000_settle200 (10s, 3 left)
+[FAIL] cloth_ball_fixed_d8_s11_cloth_n33_iters1000000_settle200 (10s, 3 left)
+[FAIL] cloth_ball_paas_d3_s11_cloth_n33_iters1000000_settle200 (10s, 3 left)
+[FAIL] cloth_ball_fixed_d8_s22_cloth_n33_iters1000000_settle200 (15s, 0 left)
+[FAIL] cloth_ball_paas_d3_s22_cloth_n33_iters1000000_settle200 (10s, 0 left)
+[FAIL] cloth_ball_paas_d8_s11_cloth_n33_iters1000000_settle200 (10s, 0 left)
+[FAIL] cloth_ball_paas_d8_s22_cloth_n33_iters1000000_settle200 (10s, 0 left)
+0 models to evaluate
+=== FIX EVAL DONE 09:29:04 ===

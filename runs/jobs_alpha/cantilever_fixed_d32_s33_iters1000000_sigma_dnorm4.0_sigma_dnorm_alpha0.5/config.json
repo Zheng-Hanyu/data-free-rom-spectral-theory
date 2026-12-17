@@ -1,0 +1,37 @@
+{
+  "system": "cantilever",
+  "seed": 33,
+  "latent_dim": 32,
+  "width": 128,
+  "n_layers": 5,
+  "lr": 0.0001,
+  "decay_every": 250000,
+  "decay_frac": 0.5,
+  "batch_size": 32,
+  "n_iters": 1000000,
+  "block_size": 1000,
+  "sigma": 0.003535533905932738,
+  "lam": 0.5,
+  "beta": 0.0,
+  "n_local": 0,
+  "schedule": "fixed",
+  "eval_seed": 2027,
+  "val_size": 64,
+  "sampling": "uniform",
+  "schedule_kwargs": {
+    "refine_frac": 0.8
+  },
+  "settle": 0,
+  "train_seconds": 219.21736693382263,
+  "final": {
+    "energy": 1.8117879629135132,
+    "energy_p95": 4.137906074523926,
+    "expand": 15.759111404418945,
+    "inversion": 0.000655864248983562,
+    "log_ratio_mean": -0.6393266916275024,
+    "stretch_median": 0.7926047444343567,
+    "eff_rank": 2.5708305835723877,
+    "metric_trace": 0.3555186092853546
+  },
+  "forced_advances": 0
+}

@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+cd "$(dirname "$0")"
+source ./env_gpu.sh
+until grep -q "FINAL DONE" runs/gpu_final.log 2>/dev/null; do sleep 120; done
+echo "=== 补跑无效评测 $(date +%H:%M:%S) ==="
+for space in rank_d lambda sigma jobs_collapse length capacity jobs_e9 cloth jobs_alpha; do
+  $ROMKIN_PYTHON scripts/eval_all.py --runs runs --pattern "$space/*/model.npz" \
+    --gpus 1,2,3,4,5 --n-ref 16 --n-steps 40 --n-modes 8 --maxiter 120
+done
+echo "=== FIX EVAL DONE $(date +%H:%M:%S) ==="

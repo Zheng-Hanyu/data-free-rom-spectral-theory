@@ -1,0 +1,21 @@
+=== cloth 06:20:18 ===
+8 jobs, GPUs [1, 2, 3, 4, 5]
+[start] cloth_ball_fixed_d3_s11_cloth_n33_iters1000000_settle200 on GPU 1 (pid 3249000)
+[start] cloth_ball_fixed_d3_s22_cloth_n33_iters1000000_settle200 on GPU 2 (pid 3249001)
+[start] cloth_ball_fixed_d8_s11_cloth_n33_iters1000000_settle200 on GPU 3 (pid 3249002)
+[start] cloth_ball_fixed_d8_s22_cloth_n33_iters1000000_settle200 on GPU 4 (pid 3249003)
+[start] cloth_ball_paas_d3_s11_cloth_n33_iters1000000_settle200 on GPU 5 (pid 3249004)
+[done] cloth_ball_fixed_d3_s22_cloth_n33_iters1000000_settle200 (380s, 3 queued)
+[done] cloth_ball_fixed_d8_s22_cloth_n33_iters1000000_settle200 (380s, 3 queued)
+[start] cloth_ball_paas_d3_s22_cloth_n33_iters1000000_settle200 on GPU 2 (pid 3286379)
+[start] cloth_ball_paas_d8_s11_cloth_n33_iters1000000_settle200 on GPU 4 (pid 3286380)
+[done] cloth_ball_fixed_d3_s11_cloth_n33_iters1000000_settle200 (385s, 1 queued)
+[done] cloth_ball_fixed_d8_s11_cloth_n33_iters1000000_settle200 (385s, 1 queued)
+[start] cloth_ball_paas_d8_s22_cloth_n33_iters1000000_settle200 on GPU 1 (pid 3287475)
+[done] cloth_ball_paas_d3_s11_cloth_n33_iters1000000_settle200 (465s, 0 queued)
+[done] cloth_ball_paas_d3_s22_cloth_n33_iters1000000_settle200 (465s, 0 queued)
+[done] cloth_ball_paas_d8_s11_cloth_n33_iters1000000_settle200 (465s, 0 queued)
+[done] cloth_ball_paas_d8_s22_cloth_n33_iters1000000_settle200 (475s, 0 queued)
+
+finished: 8 ok, 0 failed
+=== CLOTH DONE 06:34:38 ===

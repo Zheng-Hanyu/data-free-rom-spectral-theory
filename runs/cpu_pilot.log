@@ -1,0 +1,15 @@
+6 jobs, GPUs [1, 2, 3, 4, 5]
+[start] bistable_fixed_d8_s0_iters50000 on GPU 1 (pid 2188068)
+[start] bistable_fixed_d8_s1_iters50000 on GPU 2 (pid 2188069)
+[start] bistable_paas_d8_s0_iters50000 on GPU 3 (pid 2188070)
+[start] bistable_paas_d8_s1_iters50000 on GPU 4 (pid 2188071)
+[start] bistable_paas_shuffle_d8_s0_iters50000 on GPU 5 (pid 2188072)
+[done] bistable_fixed_d8_s0_iters50000 (405s, 1 queued)
+[done] bistable_fixed_d8_s1_iters50000 (405s, 1 queued)
+[start] bistable_paas_shuffle_d8_s1_iters50000 on GPU 1 (pid 2222252)
+[done] bistable_paas_shuffle_d8_s0_iters50000 (415s, 0 queued)
+[done] bistable_paas_d8_s0_iters50000 (425s, 0 queued)
+[done] bistable_paas_d8_s1_iters50000 (430s, 0 queued)
+[done] bistable_paas_shuffle_d8_s1_iters50000 (435s, 0 queued)
+
+finished: 6 ok, 0 failed

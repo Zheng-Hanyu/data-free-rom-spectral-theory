@@ -1,0 +1,146 @@
+[
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 8,
+  "seed": 11,
+  "iters": 1000000,
+  "lam_dnorm": 4.0
+ },
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 16,
+  "seed": 11,
+  "iters": 1000000,
+  "lam_dnorm": 4.0
+ },
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 32,
+  "seed": 11,
+  "iters": 1000000,
+  "lam_dnorm": 4.0
+ },
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 8,
+  "seed": 22,
+  "iters": 1000000,
+  "lam_dnorm": 4.0
+ },
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 16,
+  "seed": 22,
+  "iters": 1000000,
+  "lam_dnorm": 4.0
+ },
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 32,
+  "seed": 22,
+  "iters": 1000000,
+  "lam_dnorm": 4.0
+ },
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 8,
+  "seed": 33,
+  "iters": 1000000,
+  "lam_dnorm": 4.0
+ },
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 16,
+  "seed": 33,
+  "iters": 1000000,
+  "lam_dnorm": 4.0
+ },
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 32,
+  "seed": 33,
+  "iters": 1000000,
+  "lam_dnorm": 4.0
+ },
+ {
+  "system": "cantilever",
+  "method": "fixed",
+  "latent_dim": 8,
+  "seed": 11,
+  "iters": 1000000,
+  "lam_dnorm": 4.0
+ },
+ {
+  "system": "cantilever",
+  "method": "fixed",
+  "latent_dim": 16,
+  "seed": 11,
+  "iters": 1000000,
+  "lam_dnorm": 4.0
+ },
+ {
+  "system": "cantilever",
+  "method": "fixed",
+  "latent_dim": 32,
+  "seed": 11,
+  "iters": 1000000,
+  "lam_dnorm": 4.0
+ },
+ {
+  "system": "cantilever",
+  "method": "fixed",
+  "latent_dim": 8,
+  "seed": 22,
+  "iters": 1000000,
+  "lam_dnorm": 4.0
+ },
+ {
+  "system": "cantilever",
+  "method": "fixed",
+  "latent_dim": 16,
+  "seed": 22,
+  "iters": 1000000,
+  "lam_dnorm": 4.0
+ },
+ {
+  "system": "cantilever",
+  "method": "fixed",
+  "latent_dim": 32,
+  "seed": 22,
+  "iters": 1000000,
+  "lam_dnorm": 4.0
+ },
+ {
+  "system": "cantilever",
+  "method": "fixed",
+  "latent_dim": 8,
+  "seed": 33,
+  "iters": 1000000,
+  "lam_dnorm": 4.0
+ },
+ {
+  "system": "cantilever",
+  "method": "fixed",
+  "latent_dim": 16,
+  "seed": 33,
+  "iters": 1000000,
+  "lam_dnorm": 4.0
+ },
+ {
+  "system": "cantilever",
+  "method": "fixed",
+  "latent_dim": 32,
+  "seed": 33,
+  "iters": 1000000,
+  "lam_dnorm": 4.0
+ }
+]

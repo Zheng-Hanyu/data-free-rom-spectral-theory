@@ -1,0 +1,11 @@
+4 jobs, GPUs [1, 2, 3, 4]
+[start] bistable_fixed_d2_s0_iters200000 on GPU 1 (pid 2229979)
+[start] bistable_fixed_d4_s0_iters200000 on GPU 2 (pid 2229980)
+[start] bistable_fixed_d8_s0_iters200000 on GPU 3 (pid 2229981)
+[start] bistable_fixed_d16_s0_iters200000 on GPU 4 (pid 2229982)
+[done] bistable_fixed_d16_s0_iters200000 (1650s, 0 queued)
+[done] bistable_fixed_d8_s0_iters200000 (1700s, 0 queued)
+[done] bistable_fixed_d4_s0_iters200000 (1750s, 0 queued)
+[done] bistable_fixed_d2_s0_iters200000 (1765s, 0 queued)
+
+finished: 4 ok, 0 failed

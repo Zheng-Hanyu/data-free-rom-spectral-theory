@@ -1,0 +1,21 @@
+# 本地环境与第三方参考实现（不随仓库分发）
+env
+reference_upstream/
+
+# 运行时产物
+__pycache__/
+*.pyc
+imgui.ini
+.polyscope.ini
+
+# LaTeX 中间文件（main.pdf 已随仓库提交）
+report/main.aux
+report/main.log
+report/main.out
+report/main.toc
+
+# 训练好的模型与训练曲线：体积大，改由 GitHub Release 分发
+# 重建方式见 scripts/pack_release.sh
+runs/**/model.npz
+runs/**/train.csv
+release_assets/

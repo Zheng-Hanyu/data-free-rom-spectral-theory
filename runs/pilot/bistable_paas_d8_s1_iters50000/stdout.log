@@ -1,0 +1,27 @@
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+system=bistable n_free=830 cfg={"system": "bistable", "seed": 1, "latent_dim": 8, "width": 128, "n_layers": 5, "lr": 0.0001, "decay_every": 250000, "decay_frac": 0.5, "batch_size": 32, "n_iters": 50000, "block_size": 1000, "sigma": 0.001, "lam": 0.5, "beta": 0.0, "n_local": 0, "schedule": "fixed", "eval_seed": 2027, "val_size": 64, "sampling": "paas", "schedule_kwargs": {"refine_frac": 0.8}, "paas": {"pool_size": 512, "eta": 0.25, "tau": 1.0, "h": 0.01, "n_dirs": 2, "w_distort": 0.3333333333333333, "w_energy": 0.3333333333333333, "w_degenerate": 0.3333333333333333, "update_every": 500, "warmup_frac": 0.05, "polish_frac": 0.15, "inv_tol": 0.01, "shuffle_scores": false}}
+[    1000] rho=0.000 loss=2.8583e+00 E=2.5944e+00 stretch=1.000 inv=0.000 r_eff=1.00 t=11s
+[    3000] rho=0.050 loss=5.3536e+00 E=3.1963e+00 stretch=0.967 inv=0.000 r_eff=3.71 t=31s
+[    5000] rho=0.100 loss=4.9102e+00 E=3.0922e+00 stretch=0.963 inv=0.000 r_eff=3.63 t=46s
+[    7000] rho=0.150 loss=4.5119e+00 E=2.5024e+00 stretch=0.926 inv=0.000 r_eff=3.60 t=63s
+[    9000] rho=0.200 loss=4.3408e+00 E=2.4104e+00 stretch=0.919 inv=0.000 r_eff=3.68 t=79s
+[   11000] rho=0.250 loss=4.2626e+00 E=2.4521e+00 stretch=0.907 inv=0.000 r_eff=3.70 t=95s
+[   13000] rho=0.300 loss=4.4622e+00 E=2.5563e+00 stretch=0.924 inv=0.000 r_eff=3.59 t=111s
+[   15000] rho=0.350 loss=4.4687e+00 E=2.6358e+00 stretch=0.904 inv=0.000 r_eff=3.61 t=127s
+[   17000] rho=0.400 loss=4.6752e+00 E=2.7210e+00 stretch=0.891 inv=0.000 r_eff=3.60 t=143s
+[   19000] rho=0.450 loss=4.8039e+00 E=2.8722e+00 stretch=0.904 inv=0.000 r_eff=3.53 t=159s
+[   21000] rho=0.500 loss=4.9093e+00 E=2.9087e+00 stretch=0.885 inv=0.000 r_eff=3.48 t=175s
+[   23000] rho=0.550 loss=5.0989e+00 E=3.0260e+00 stretch=0.889 inv=0.000 r_eff=3.40 t=191s
+[   25000] rho=0.600 loss=5.1635e+00 E=3.0038e+00 stretch=0.854 inv=0.000 r_eff=3.36 t=208s
+[   27000] rho=0.650 loss=5.3567e+00 E=3.1392e+00 stretch=0.859 inv=0.000 r_eff=3.33 t=224s
+[   29000] rho=0.700 loss=5.4044e+00 E=3.1862e+00 stretch=0.863 inv=0.000 r_eff=3.27 t=240s
+[   31000] rho=0.750 loss=5.4730e+00 E=3.2329e+00 stretch=0.847 inv=0.000 r_eff=3.23 t=256s
+[   33000] rho=0.800 loss=5.6154e+00 E=3.3246e+00 stretch=0.847 inv=0.000 r_eff=3.17 t=272s
+[   35000] rho=0.850 loss=5.6773e+00 E=3.2663e+00 stretch=0.827 inv=0.000 r_eff=3.13 t=287s
+[   37000] rho=0.900 loss=5.7570e+00 E=3.3520e+00 stretch=0.823 inv=0.000 r_eff=3.03 t=303s
+[   39000] rho=0.950 loss=5.9193e+00 E=3.5166e+00 stretch=0.829 inv=0.000 r_eff=2.97 t=319s
+[   41000] rho=1.000 loss=6.1643e+00 E=3.4887e+00 stretch=0.834 inv=0.000 r_eff=2.89 t=334s
+[   43000] rho=1.000 loss=5.9059e+00 E=3.4564e+00 stretch=0.812 inv=0.000 r_eff=2.94 t=352s
+[   45000] rho=1.000 loss=5.9223e+00 E=3.5884e+00 stretch=0.835 inv=0.000 r_eff=2.92 t=369s
+[   47000] rho=1.000 loss=5.8377e+00 E=3.4586e+00 stretch=0.839 inv=0.000 r_eff=2.91 t=387s
+[   49000] rho=1.000 loss=5.8207e+00 E=3.4902e+00 stretch=0.839 inv=0.000 r_eff=2.95 t=407s

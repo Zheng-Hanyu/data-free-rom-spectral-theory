@@ -1,0 +1,137 @@
+[
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 8,
+  "seed": 11,
+  "iters": 1000000,
+  "lam": 0.5,
+  "sigma": 0.01
+ },
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 8,
+  "seed": 11,
+  "iters": 1000000,
+  "lam": 1.0,
+  "sigma": 0.02
+ },
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 8,
+  "seed": 11,
+  "iters": 1000000,
+  "lam": 2.0,
+  "sigma": 0.04
+ },
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 8,
+  "seed": 11,
+  "iters": 1000000,
+  "lam": 4.0,
+  "sigma": 0.08
+ },
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 8,
+  "seed": 11,
+  "iters": 1000000,
+  "lam": 8.0,
+  "sigma": 0.16
+ },
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 8,
+  "seed": 22,
+  "iters": 1000000,
+  "lam": 0.5,
+  "sigma": 0.01
+ },
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 8,
+  "seed": 22,
+  "iters": 1000000,
+  "lam": 1.0,
+  "sigma": 0.02
+ },
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 8,
+  "seed": 22,
+  "iters": 1000000,
+  "lam": 2.0,
+  "sigma": 0.04
+ },
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 8,
+  "seed": 22,
+  "iters": 1000000,
+  "lam": 4.0,
+  "sigma": 0.08
+ },
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 8,
+  "seed": 22,
+  "iters": 1000000,
+  "lam": 8.0,
+  "sigma": 0.16
+ },
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 8,
+  "seed": 33,
+  "iters": 1000000,
+  "lam": 0.5,
+  "sigma": 0.01
+ },
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 8,
+  "seed": 33,
+  "iters": 1000000,
+  "lam": 1.0,
+  "sigma": 0.02
+ },
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 8,
+  "seed": 33,
+  "iters": 1000000,
+  "lam": 2.0,
+  "sigma": 0.04
+ },
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 8,
+  "seed": 33,
+  "iters": 1000000,
+  "lam": 4.0,
+  "sigma": 0.08
+ },
+ {
+  "system": "bistable",
+  "method": "fixed",
+  "latent_dim": 8,
+  "seed": 33,
+  "iters": 1000000,
+  "lam": 8.0,
+  "sigma": 0.16
+ }
+]
